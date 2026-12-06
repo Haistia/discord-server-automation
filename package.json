@@ -1,0 +1,40 @@
+{
+  "name": "discord-server-automation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plan, dry-run, approve, apply and roll back changes to one Discord server's channels, roles, permissions and pinned messages.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "health": "node src/cli/index.ts health",
+    "audit": "node src/cli/index.ts audit",
+    "backup": "node src/cli/index.ts backup",
+    "diff": "node src/cli/index.ts diff",
+    "plan": "node src/cli/index.ts plan",
+    "apply": "node src/cli/index.ts apply",
+    "validate": "node src/cli/index.ts validate",
+    "rollback": "node src/cli/index.ts rollback",
+    "runs": "node src/cli/index.ts runs",
+    "config-check": "node src/cli/index.ts config-check",
+    "cli": "node src/cli/index.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run config-check"
+  },
+  "dependencies": {
+    "discord.js": "14.28.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.6",
+    "eslint": "10.15.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.2",
+    "vitest": "5.1.0"
+  }
+}

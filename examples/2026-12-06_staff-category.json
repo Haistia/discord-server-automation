@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-06_staff-category",
+  "title": "Example: private staff category with a pinned notice",
+  "description": "Creates a STAFF category that only the staff role can see, adds a text channel that inherits the category permissions, and posts and pins a short notice in it. Replace the two REPLACE_WITH_ values with IDs from your own server before running it.",
+  "guildId": "REPLACE_WITH_GUILD_ID",
+  "createdAt": "2026-12-06T12:00:00+00:00",
+  "author": "human",
+  "operations": [
+    {
+      "op": "channel.create",
+      "ref": "staff",
+      "name": "STAFF",
+      "type": "category",
+      "permissionOverwrites": [
+        { "target": "@everyone", "deny": ["ViewChannel"] },
+        { "target": "REPLACE_WITH_STAFF_ROLE_ID", "allow": ["ViewChannel", "SendMessages", "ReadMessageHistory"] }
+      ],
+      "note": "Hidden from @everyone, visible to the staff role."
+    },
+    {
+      "op": "channel.create",
+      "ref": "staff-chat",
+      "name": "staff-chat",
+      "type": "text",
+      "parentId": "$ref:staff",
+      "syncWithCategory": true,
+      "topic": "Private channel for the staff team."
+    },
+    {
+      "op": "message.send",
+      "key": "staff-notice.v1",
+      "channelId": "$ref:staff-chat",
+      "content": "This channel is visible to the staff role only. Server changes are made through reviewed plans.",
+      "pin": true
+    }
+  ]
+}
