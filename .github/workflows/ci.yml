@@ -23,7 +23,7 @@ jobs:
         # LTS lines that satisfy "engines": ">=22.18" in package.json
         node: ['22.x', '24.x', '26.x']
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-node@v5
